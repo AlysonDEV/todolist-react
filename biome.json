@@ -499,7 +499,7 @@
 			"linter": {
 				"rules": {
 					"style": {
-						"useComponentExportOnlyModules": "error"
+						"useComponentExportOnlyModules": "off"
 					}
 				}
 			}
