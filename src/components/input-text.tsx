@@ -1,5 +1,5 @@
 import { cva, cx, type VariantProps } from "class-variance-authority"
-import Text, { textVariants } from "./text"
+import { textVariants } from "./text"
 
 export const inputTextVariants = cva(
 	`
