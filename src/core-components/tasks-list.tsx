@@ -1,20 +1,43 @@
 import IconPlus from "../assets/icons/plus.svg?react"
 import Button from "../components/button"
+import useTask from "../hooks/use-task"
+import useTasks from "../hooks/use-tasks"
+import type { Task } from "../models/task"
 import TaskItem from "./task-item"
 
 export default function TasksList() {
+	const { tasks, isLoadingTasks } = useTasks()
+	const { prepareTask } = useTask()
+
+	function handleNewTask() {
+		prepareTask()
+	}
+
 	return (
 		<>
 			<section>
-				<Button icon={IconPlus} className="w-full">
+				<Button
+					icon={IconPlus}
+					className="w-full"
+					onClick={handleNewTask}
+					disabled={
+						tasks?.some((task) => task.state === "creating") || isLoadingTasks
+					}
+				>
 					Nova tarefa
 				</Button>
 			</section>
 
 			<section className="space-y-2">
-				<TaskItem />
-				<TaskItem />
-				<TaskItem />
+				{!isLoadingTasks &&
+					tasks?.map((task) => <TaskItem key={task.id} task={task} />)}
+				{isLoadingTasks && (
+					<>
+						<TaskItem task={{} as Task} loading />
+						<TaskItem task={{} as Task} loading />
+						<TaskItem task={{} as Task} loading />
+					</>
+				)}
 			</section>
 		</>
 	)

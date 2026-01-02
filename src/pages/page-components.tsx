@@ -51,6 +51,9 @@ export default function PageComponents() {
 					<Button variant="primary" icon={PlusIcon}>
 						Nova tarefa
 					</Button>
+					<Button variant="primary" icon={PlusIcon} handling>
+						Criando
+					</Button>
 				</div>
 
 				<div className="flex gap-1">
@@ -59,6 +62,7 @@ export default function PageComponents() {
 					<ButtonIcon icon={TrashIcon} variant="tertiary" />
 
 					<ButtonIcon icon={TrashIcon} loading />
+					<ButtonIcon icon={TrashIcon} handling />
 				</div>
 
 				<div className="flex flex-col gap-1">
