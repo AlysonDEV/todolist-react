@@ -19,7 +19,7 @@ Esta é uma aplicação simples de lista de tarefas (TODO List) desenvolvida com
 
 **Créditos**
 
-- Criadora: Millena Martins — https://www.linkedin.com/in/millenakmartins/
+- Criadora: Millena Martins — https://www.linkedin.com/in/millenamartins/
 
 **Tecnologias**
 
